@@ -5,11 +5,13 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
+    "scheme": "doppelmayr",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true
     },
     "android": {
+      "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -19,7 +21,28 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    }
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-video",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Die App nimmt Fotos und Videos an der Anlage auf.",
+          "microphonePermission": "Die App nimmt den Ton zum Video auf.",
+          "photosPermission": "Die App hängt aufgenommene Fotos und Videos an die Aufgabe."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Die App nimmt Sprachnotizen zur Aufgabe auf.",
+          "enableBackgroundPlayback": false
+        }
+      ]
+    ]
   }
 }
