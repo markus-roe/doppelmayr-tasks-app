@@ -106,7 +106,7 @@ export default function NeuScreen() {
     <View style={{ flex: 1, backgroundColor: colors.snow }}>
       <View
         style={{
-          paddingTop: process.env.EXPO_OS === 'web' ? 64 : Math.max(insets.top, 8),
+          paddingTop: process.env.EXPO_OS === 'web' ? 8 : Math.max(insets.top, 8),
           paddingHorizontal: 24,
           paddingBottom: 12,
           backgroundColor: colors.snow,
