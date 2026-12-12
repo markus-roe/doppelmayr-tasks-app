@@ -22,7 +22,7 @@ export default function HilfeSheet() {
           Hilfe
         </Text>
         <Text style={{ color: colors.night, fontSize: 24, lineHeight: 30, fontWeight: '700' }}>Wen rufen</Text>
-        <Text style={{ color: colors.grey3, fontSize: 14, lineHeight: 20 }}>6-CLD Schneefeld · Frühschicht</Text>
+        <Text style={{ color: colors.grey3, fontSize: 14, lineHeight: 20 }}>Stulleckbahn · Frühschicht</Text>
       </View>
 
       <View style={{ gap: 4 }}>

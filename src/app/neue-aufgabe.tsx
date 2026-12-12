@@ -45,7 +45,7 @@ export default function NeueAufgabeScreen() {
                 shift,
                 {
                   kind: incident ? 'incident' : 'todo',
-                  anlage: '6-CLD Schneefeld',
+                  anlage: 'Stulleckbahn',
                 },
                 '/neu-ergebnis',
               )

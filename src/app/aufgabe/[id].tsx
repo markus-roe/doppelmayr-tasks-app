@@ -5,9 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BrandButton, BrandCheckbox } from '@/components/brand-controls';
 import { CableProgress, stepStates } from '@/components/cable-progress';
 import { ShiftTimeline } from '@/components/shift-timeline';
-import { LineSketch } from '@/components/line-sketch';
 import { AttachedMedia, Badge, Disclosure, TaskBadges } from '@/components/task-bits';
-import { spotById } from '@/lib/plant-line';
 import { selectionHaptic, successHaptic } from '@/lib/haptic';
 import { takeMedia } from '@/lib/take-media';
 import { checkSteps, useShift, type VoiceStep } from '@/state/shift';
@@ -122,16 +120,6 @@ export default function AufgabeScreen() {
           {task.priority === 'hoch' && task.status !== 'erledigt' ? (
             <BrandButton label="Hilfe holen" onPress={() => router.push('/hilfe')} />
           ) : null}
-
-          <Section label="Lage">
-            <LineSketch here={task.spotId} />
-            <Text style={{ color: colors.night, fontSize: 16, lineHeight: 22, fontWeight: '600' }}>
-              {spotById(task.spotId)?.name ?? 'Ganze Bahn · Tal bis Berg'}
-            </Text>
-            <Text style={{ color: colors.grey3, fontSize: 14, lineHeight: 20 }}>
-              {spotById(task.spotId)?.hint ?? 'Morgenrunde über die ganze 6-CLD. Stationen und Seil von Tal nach Berg.'}
-            </Text>
-          </Section>
 
           <Section label="Schritte">
             <View style={{ gap: 2 }}>

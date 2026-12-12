@@ -29,31 +29,30 @@ export type VoiceContext = {
 
 function mockProcess(context?: VoiceContext): VoiceResult {
   const hay = `${context?.stepTitle ?? ''} ${context?.taskTitle ?? ''} ${context?.anlage ?? ''} ${context?.kind ?? ''}`.toLowerCase();
-  if (hay.includes('reib') || hay.includes('eis') || hay.includes('nothalt') || context?.kind === 'incident') {
+  if (context?.kind === 'incident' || hay.includes('riemen') || hay.includes('nothalt')) {
     return {
       demo: true,
       warnung: 'Demo — Backend nicht verbunden. EXPO_PUBLIC_USE_MOCK=0, doppelmayr-tasks-backend auf :3000.',
-      transcript:
-        'Hier Bergstation 6-CLD Schneefeld. Reibrad Stütze 4 stark vereist, rutscht durch. Bereich ist abgesperrt, wir enteisen und fahren dann Leerrunden.',
+      transcript: 'Riemen an der Talstation ist gerissen. Betrieb kann nicht starten. Betriebsleiter informieren.',
       extraction: {
-        anlage: context?.anlage || '6-CLD Schneefeld',
-        massnahme: 'Sichern, enteisen, Probelauf',
-        title: 'Reibrad Stütze 4 enteisen',
-        checks: ['Bereich sichern', 'Reibrad enteisen', 'Probelauf und Freigabe'],
+        anlage: context?.anlage || 'Talstation',
+        massnahme: 'Sichern, Betriebsleiter informieren, Riemen tauschen',
+        title: 'Riemen Talstation gerissen',
+        checks: ['Bereich sichern', 'Betriebsleiter informieren', 'Riemen tauschen'],
         hoch: true,
       },
     };
   }
-  if (context?.kind === 'todo' || hay.includes('rolle') || hay.includes('schmier')) {
+  if (context?.kind === 'todo') {
     return {
       demo: true,
       warnung: 'Demo — Backend nicht verbunden. EXPO_PUBLIC_USE_MOCK=0, doppelmayr-tasks-backend auf :3000.',
-      transcript: 'Rollenbatterie Stütze 3 nachschmieren, heute noch. Lauf danach prüfen.',
+      transcript: 'Unter dem Lift an der Talstation liegen noch Skistöcke. Heute noch wegräumen.',
       extraction: {
-        anlage: context?.anlage || '6-CLD Schneefeld',
-        massnahme: 'Schmieren und Lauf prüfen',
-        title: 'Rollenbatterie Stütze 3 schmieren',
-        checks: ['Rollenbatterie schmieren', 'Lauf prüfen'],
+        anlage: context?.anlage || 'Talstation',
+        massnahme: 'Skistöcke wegräumen',
+        title: 'Skistöcke unter dem Lift wegräumen',
+        checks: ['Skistöcke wegräumen'],
         hoch: false,
       },
     };
@@ -61,12 +60,11 @@ function mockProcess(context?: VoiceContext): VoiceResult {
   return {
     demo: true,
     warnung: 'Demo — Backend nicht verbunden. EXPO_PUBLIC_USE_MOCK=0, doppelmayr-tasks-backend auf :3000.',
-    transcript:
-      'Seilführung im zweiten Feld leicht verschmutzt, läuft aber ruhig. Kein sofortiger Eingriff.',
+    transcript: 'Riemen und Reifen in Ordnung, Seil liegt richtig im Sichtfeld.',
     extraction: {
-      anlage: context?.anlage || '6-CLD Schneefeld',
+      anlage: context?.anlage || 'Stulleckbahn',
       massnahme: 'Beobachten, dokumentieren',
-      title: context?.taskTitle || 'Seilführung prüfen',
+      title: context?.taskTitle || 'Sichtkontrolle',
       checks: [],
       hoch: false,
     },
@@ -110,9 +108,8 @@ export async function processVoice(uri: string | undefined, context?: VoiceConte
 }
 
 export function spotFromVoice(text: string) {
-  const match = text.match(/stütze\s*(\d)/i);
-  if (match) return `s${match[1]}`;
+  if (/mittel/i.test(text)) return 'mitte';
   if (/berg/i.test(text)) return 'berg';
-  if (/tal|spann/i.test(text)) return 'tal';
+  if (/tal/i.test(text)) return 'tal';
   return undefined;
 }

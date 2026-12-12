@@ -1,5 +1,6 @@
-import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { DefaultTheme, router, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { Pressable, Text } from 'react-native';
 import { ShiftProvider } from '@/state/shift';
 import { colors } from '@/theme/colors';
 
@@ -16,15 +17,32 @@ const theme = {
   },
 };
 
-const stackHeader = {
-  headerShown: true,
-  headerTintColor: colors.alpine,
-  headerBackButtonDisplayMode: 'minimal' as const,
-  headerShadowVisible: false,
-  headerStyle: { backgroundColor: colors.snow },
-  headerTitleStyle: { color: colors.night, fontWeight: '600' as const },
-  contentStyle: { backgroundColor: colors.snow },
-};
+function HomeBack() {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel="Zurück"
+      onPress={() => router.dismissTo('/')}
+      hitSlop={8}
+      style={{ cursor: 'pointer', minWidth: 44, minHeight: 44, justifyContent: 'center' }}
+    >
+      <Text style={{ color: colors.alpine, fontSize: 32, lineHeight: 34 }}>‹</Text>
+    </Pressable>
+  );
+}
+
+function stackHeader({ navigation }: { navigation: { canGoBack: () => boolean } }) {
+  return {
+    headerShown: true,
+    headerTintColor: colors.alpine,
+    headerBackButtonDisplayMode: 'minimal' as const,
+    headerShadowVisible: false,
+    headerStyle: { backgroundColor: colors.snow },
+    headerTitleStyle: { color: colors.night, fontWeight: '600' as const },
+    contentStyle: { backgroundColor: colors.snow },
+    ...(navigation.canGoBack() ? {} : { headerLeft: () => <HomeBack /> }),
+  };
+}
 
 export default function RootLayout() {
   return (

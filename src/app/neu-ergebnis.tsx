@@ -65,10 +65,10 @@ export default function NeuErgebnisScreen() {
           >
             <Text style={{ color: colors.grey3, fontSize: 12, lineHeight: 18 }}>Ähnlicher Fall</Text>
             <Text style={{ color: colors.night, fontSize: 18, lineHeight: 24, fontWeight: '700' }}>
-              Reibrad Stütze 2 vereist
+              Riemen Talstation gerissen
             </Text>
             <Text style={{ color: colors.night, fontSize: 16, lineHeight: 24 }}>
-              Protokoll · 14. November 2024. Enteisung, Freigabe, dann Wiederinbetriebnahme.
+              Protokoll · 14. November 2024. Tausch, Freigabe, Betriebsleiter informiert.
             </Text>
           </View>
         ) : null}

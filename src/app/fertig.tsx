@@ -46,8 +46,8 @@ export default function FertigSheet() {
           <BrandButton
             label="Weiter"
             onPress={() => {
-              router.dismiss();
-              router.replace(`/aufgabe/${next.id}`);
+              router.dismissAll();
+              router.push(`/aufgabe/${next.id}`, { withAnchor: true });
             }}
           />
         ) : (

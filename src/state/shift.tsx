@@ -41,7 +41,7 @@ export type Task = {
   place: string;
   status: 'aktiv' | 'geplant' | 'offen' | 'erledigt';
   priority?: 'hoch';
-  origin: 'plan' | 'spoken';
+  origin: 'plan' | 'spoken' | 'clair';
   steps: Step[];
   note?: string;
   spotId?: string;
@@ -67,10 +67,9 @@ export type Capture = {
   voiceWarnung?: string;
 };
 
-const STEP_TRANSCRIPT =
-  'Seilführung im zweiten Feld leicht verschmutzt, läuft aber ruhig. Kein sofortiger Eingriff.';
-const INCIDENT_TRANSCRIPT = 'Nothalt Stütze 4, Reibrad vereist.';
-const TODO_TRANSCRIPT = 'Rollenbatterie Stütze 3 nachschmieren, heute noch.';
+const STEP_TRANSCRIPT = 'Riemen und Reifen in Ordnung, Seil liegt richtig im Sichtfeld.';
+const INCIDENT_TRANSCRIPT = 'Riemen an der Talstation ist gerissen. Betrieb kann nicht starten.';
+const TODO_TRANSCRIPT = 'Unter dem Lift an der Talstation liegen noch Skistöcke. Heute noch wegräumen.';
 
 export type Draft = {
   title: string;
@@ -85,26 +84,25 @@ const DOC_HINT = 'Nur falls etwas auffällt: Satz, Foto oder Video.';
 export function draftFor(kind: Capture['kind'] | undefined): Draft {
   if (kind === 'todo') {
     return {
-      title: 'Rollenbatterie Stütze 3 schmieren',
-      place: '6-CLD Schneefeld',
+      title: 'Skistöcke unter dem Lift wegräumen',
+      place: 'Talstation',
       transcript: TODO_TRANSCRIPT,
       steps: [
-        { label: 'Rollenbatterie schmieren', kind: 'check' },
-        { label: 'Lauf prüfen', kind: 'check' },
+        { label: 'Skistöcke wegräumen', kind: 'check' },
         { label: 'Auffälligkeiten festhalten', kind: 'voice' },
       ],
       hoch: false,
     };
   }
   return {
-    title: 'Nothalt Stütze 4',
-    place: '6-CLD Schneefeld',
+    title: 'Riemen Talstation gerissen',
+    place: 'Talstation',
     transcript: INCIDENT_TRANSCRIPT,
     steps: [
-      { label: 'Sichern', kind: 'check' },
-      { label: 'Dokumentieren', kind: 'voice' },
-      { label: 'Maßnahme', kind: 'check' },
-      { label: 'Wiederinbetriebnahme', kind: 'check' },
+      { label: 'Bereich sichern', kind: 'check' },
+      { label: 'Betriebsleiter informieren', kind: 'check' },
+      { label: 'Riemen tauschen', kind: 'check' },
+      { label: 'Auffälligkeiten festhalten', kind: 'voice' },
     ],
     hoch: true,
   };
@@ -471,7 +469,7 @@ export function ShiftProvider({ children }: { children: ReactNode }) {
             : []),
           ...(capture?.media ?? []),
         ];
-        const spotId = spotFromVoice(`${spoken ?? ''} ${title}`) || (hoch ? 's4' : 's3');
+        const spotId = spotFromVoice(`${spoken ?? ''} ${title}`) || (hoch ? 'berg' : 'tal');
         const task: Task = {
           id,
           title,
@@ -597,12 +595,11 @@ export function shiftDate(input?: Date | string) {
 }
 
 export function transcriptFor(taskId: string | undefined) {
-  if (taskId === 'morgenkontrolle') return STEP_TRANSCRIPT;
-  if (taskId === 'nothalt-4' || taskId?.startsWith('vorfall')) {
-    return 'Reibrad Stütze 4 enteist, Seil läuft wieder frei.';
-  }
-  if (taskId === 'schrank') return 'Keine Störmeldung. Schrank trocken, Dichtung sitzt.';
-  if (taskId === 'rollen-3') return TODO_TRANSCRIPT;
+  if (taskId?.startsWith('morgen')) return STEP_TRANSCRIPT;
+  if (taskId === 'probefahrt') return 'Lichtraum frei. Lautsprecher, Windmessung und Windsack in Ordnung.';
+  if (taskId === 'abendkontrolle') return 'Erdungssteine geprüft, Reifen und Riemen in Ordnung.';
+  if (taskId?.startsWith('vorfall')) return 'Riemen ist getauscht, Betriebsleiter ist informiert.';
+  if (taskId === 'feder-12' || taskId?.startsWith('aufgabe')) return TODO_TRANSCRIPT;
   return 'Läuft ruhig, nichts Auffälliges.';
 }
 

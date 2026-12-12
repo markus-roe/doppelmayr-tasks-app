@@ -1,7 +1,7 @@
 export const plantHelp: { title: string; body: string; tel?: string; action?: string }[] = [
   {
     title: 'Leitstelle',
-    body: '05546 579-0 · 6-CLD Schneefeld',
+    body: '05546 579-0 · Stulleckbahn',
     tel: '+4355465790',
     action: 'Anrufen',
   },

@@ -238,12 +238,6 @@ export default function HeuteScreen() {
   const active = shift.tasks.find((task) => task.status === 'aktiv');
   const needsHelp = shift.tasks.some((task) => task.priority === 'hoch' && task.status !== 'erledigt');
   const open = shift.tasks.filter((task) => task.status !== 'erledigt');
-  const finished = shift.tasks.filter((task) => task.status === 'erledigt');
-  const ordered = [
-    ...open.filter((task) => task.priority === 'hoch'),
-    ...open.filter((task) => task.priority !== 'hoch'),
-    ...finished,
-  ];
 
   return (
     <PullRefresh>
@@ -299,8 +293,8 @@ export default function HeuteScreen() {
       </View>
 
       <ShiftHero
-        empty={ordered.length === 0}
-        success={ordered.length > 0 && open.length === 0}
+        empty={shift.tasks.length === 0}
+        success={shift.tasks.length > 0 && open.length === 0}
         today={shift.day === today}
         handed={Boolean(shift.handover)}
         active={active}
@@ -356,10 +350,10 @@ export default function HeuteScreen() {
 
       <View style={{ gap: 8 }}>
         <Text style={{ color: colors.grey3, fontSize: 14, lineHeight: 20, fontWeight: '600' }}>
-          Aufgaben · {ordered.length}
+          Aufgaben · {shift.tasks.length}
         </Text>
         <View>
-        {ordered.map((task, index) => {
+        {shift.tasks.map((task, index) => {
           const progress = shift.progress(task);
           const next =
             task.status === 'erledigt'

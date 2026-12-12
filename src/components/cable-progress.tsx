@@ -34,7 +34,7 @@ const FULL: Metrics = {
   cabinH: 14,
   postBottom: 72,
   check: 22,
-  inset: 36,
+  inset: 48,
 };
 
 const COMPACT: Metrics = {
@@ -44,7 +44,7 @@ const COMPACT: Metrics = {
   cabinH: 10,
   postBottom: 38,
   check: 18,
-  inset: 24,
+  inset: 36,
 };
 
 function mastColor(state: Mast) {
@@ -75,19 +75,34 @@ function visualStates(states: Mast[], max: number): Mast[] {
   });
 }
 
+function armOf(metrics: Metrics) {
+  return metrics.height < 60 ? 6 : 9;
+}
+
+function parkBeforeFirst(xs: number[], metrics: Metrics) {
+  const mast = xs[0] ?? metrics.inset;
+  return Math.max(4, mast - metrics.cabinW - armOf(metrics) - 6);
+}
+
+function parkAfterLast(xs: number[], width: number, metrics: Metrics) {
+  const mast = xs[xs.length - 1] ?? width - metrics.inset;
+  return Math.min(width - 4 - metrics.cabinW, mast + armOf(metrics) + 6);
+}
+
 function cabinX(nowIndex: number, count: number, width: number, metrics: Metrics) {
-  if (nowIndex < 0) return Math.max(width - 8 - metrics.cabinW, 0);
   const xs = centers(count, width, metrics.inset);
-  const center = nowIndex === 0 ? xs[0] : (xs[nowIndex - 1] + xs[nowIndex]) / 2;
+  if (nowIndex < 0) return parkAfterLast(xs, width, metrics);
+  if (nowIndex === 0) return parkBeforeFirst(xs, metrics);
+  const center = (xs[nowIndex - 1] + xs[nowIndex]) / 2;
   return center - metrics.cabinW / 2;
 }
 
 function cabinAlong(done: number, total: number, nowIndex: number, width: number, metrics: Metrics) {
-  const start = metrics.inset - metrics.cabinW / 2;
-  const end = width - metrics.inset - metrics.cabinW / 2;
-  if (total <= 0 || nowIndex < 0) return Math.max(end, 0);
-  const t = Math.min(1, (done + 0.4) / total);
-  return start + (end - start) * t;
+  const xs = centers(MAX_MASTS, width, metrics.inset);
+  const start = parkBeforeFirst(xs, metrics);
+  const end = parkAfterLast(xs, width, metrics);
+  if (total <= 0 || nowIndex < 0) return end;
+  return start + (end - start) * (done / total);
 }
 
 function Scaled({
